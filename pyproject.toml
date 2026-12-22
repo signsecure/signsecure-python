@@ -1,0 +1,75 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "signsecure"
+version = "1.0.0"
+description = "Official Python SDK for the SignSecure e-signature REST API."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "SignSecure" }]
+keywords = [
+    "signsecure",
+    "e-signature",
+    "esignature",
+    "digital-signature",
+    "pdf",
+    "envelopes",
+    "aadhaar-esign",
+    "api",
+    "sdk",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+# ZERO third-party runtime dependencies — standard library only.
+dependencies = []
+
+[project.urls]
+Homepage = "https://signsecure.in"
+Documentation = "https://docs.signpad.signsecure.in/docs/api-reference/sdks"
+Repository = "https://github.com/signsecure/signsecure-python"
+Changelog = "https://github.com/signsecure/signsecure-python/blob/main/CHANGELOG.md"
+"Bug Tracker" = "https://github.com/signsecure/signsecure-python/issues"
+
+[project.optional-dependencies]
+dev = ["mypy>=1.8", "pytest>=7.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/signsecure"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/examples",
+    "/tests",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE",
+]
+
+[tool.mypy]
+# Type-check against the SDK's minimum supported runtime where the installed
+# mypy allows it (mypy >= 1.8 requires target >= 3.10; the SDK still *runs* on
+# 3.9). Bump this to "3.9" if your mypy supports it.
+python_version = "3.10"
+strict = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_any_generics = true
+files = ["src/signsecure"]
