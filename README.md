@@ -7,10 +7,10 @@ Set `SIGNSECURE_API_KEY` in the server environment. Use a key issued for the sam
 
 ## Install
 
-In a Python 3.9+ virtual environment, install the release wheel.
+In a Python 3.9+ virtual environment, install the SDK from [PyPI](https://pypi.org/project/signsecure/1.0.0/).
 
 ```bash
-python -m pip install https://github.com/signsecure/signsecure-python/releases/download/v1.0.0/signsecure-1.0.0-py3-none-any.whl
+python -m pip install signsecure==1.0.0
 ```
 
 ### Install from source
