@@ -11,7 +11,7 @@ Run:
 
 from __future__ import annotations
 
-from signsecure import (
+from sign_pad import (
     ApiError,
     AuthenticationError,
     NetworkError,
@@ -21,7 +21,7 @@ from signsecure import (
     TimeoutError,
     ValidationError,
 )
-from signsecure.errors import error_from_response
+from sign_pad.errors import error_from_response
 
 
 def show_mapping() -> None:
@@ -57,7 +57,7 @@ def show_mapping() -> None:
 
 def realistic_try_except() -> None:
     """Sketch of catching each error class around a real API call."""
-    from signsecure import SignSecureClient
+    from sign_pad import SignSecureClient
 
     client = SignSecureClient(api_key="signsecure_demo")
     try:

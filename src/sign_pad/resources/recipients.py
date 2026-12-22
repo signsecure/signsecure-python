@@ -33,17 +33,17 @@ class RecipientsResource(Resource):
             body: The recipients to add.
 
         Returns:
-            An :class:`~signsecure.models.AddRecipientsResponse` with the full
+            An :class:`~sign_pad.models.AddRecipientsResponse` with the full
             recipient list after the add.
 
         Raises:
-            signsecure.errors.ValidationError: If a recipient is invalid or a
+            sign_pad.errors.ValidationError: If a recipient is invalid or a
                 duplicate (400).
-            signsecure.errors.NotFoundError: If the envelope does not exist (404).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.NotFoundError: If the envelope does not exist (404).
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json(
             "POST", f"/envelopes/{encode_path_segment(envelope_id)}/recipients", body=body.to_dict()
@@ -54,22 +54,22 @@ class RecipientsResource(Resource):
         """List an envelope's recipients (``GET /envelopes/{id}/recipients``).
 
         The response includes a ``pageInfo``; the returned page exposes
-        :meth:`~signsecure.pagination.Page.auto_paging_iter` to walk every page,
+        :meth:`~sign_pad.pagination.Page.auto_paging_iter` to walk every page,
         though recipient lists rarely span more than one page.
 
         Args:
             envelope_id: The envelope id.
 
         Returns:
-            A :class:`~signsecure.pagination.Page` of
-            :class:`~signsecure.models.Recipient`.
+            A :class:`~sign_pad.pagination.Page` of
+            :class:`~sign_pad.models.Recipient`.
 
         Raises:
-            signsecure.errors.NotFoundError: If the envelope does not exist (404).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.NotFoundError: If the envelope does not exist (404).
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json(
             "GET", f"/envelopes/{encode_path_segment(envelope_id)}/recipients"
@@ -102,14 +102,14 @@ class RecipientsResource(Resource):
             ``None`` — the API responds ``204 No Content``.
 
         Raises:
-            signsecure.errors.NotFoundError: If the envelope or recipient is
+            sign_pad.errors.NotFoundError: If the envelope or recipient is
                 missing (404).
-            signsecure.errors.ValidationError: If the recipient cannot be removed
+            sign_pad.errors.ValidationError: If the recipient cannot be removed
                 in the envelope's current status (400).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         self._transport.request_json(
             "DELETE", f"/envelopes/{encode_path_segment(envelope_id)}/recipients/{encode_path_segment(recipient_id)}"
@@ -127,19 +127,19 @@ class RecipientsResource(Resource):
             recipient_id: The recipient id to remind.
 
         Returns:
-            A :class:`~signsecure.models.SendReminderResponse` with the cumulative
+            A :class:`~sign_pad.models.SendReminderResponse` with the cumulative
             reminder count.
 
         Raises:
-            signsecure.errors.ValidationError: If a reminder cannot be sent — e.g.
+            sign_pad.errors.ValidationError: If a reminder cannot be sent — e.g.
                 the envelope is not pending, or the recipient already signed (400).
-            signsecure.errors.NotFoundError: If the envelope or recipient is
+            sign_pad.errors.NotFoundError: If the envelope or recipient is
                 missing (404).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.RateLimitError: If the usage limit is exceeded.
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.RateLimitError: If the usage limit is exceeded.
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json(
             "POST",

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import sys
 
-from signsecure import CreateEnvelopeRequest, RecipientInput, SignSecureClient
+from sign_pad import CreateEnvelopeRequest, RecipientInput, SignSecureClient
 
 
 def main(pdf_path: str) -> None:

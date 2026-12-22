@@ -23,13 +23,13 @@ class HealthResource(Resource):
         header — it works even without a valid API key.
 
         Returns:
-            A :class:`~signsecure.models.HealthStatus` with ``status``,
+            A :class:`~sign_pad.models.HealthStatus` with ``status``,
             ``timestamp``, and ``version``.
 
         Raises:
-            signsecure.errors.ServerError: On a 5xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.ServerError: On a 5xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json("GET", "/health", authenticated=False)
         return HealthStatus.from_dict(cast(Mapping[str, object], data or {}))
@@ -38,15 +38,15 @@ class HealthResource(Resource):
         """Fetch API metadata (``GET /``, authenticated).
 
         Returns:
-            An :class:`~signsecure.models.ApiInfo` describing the API name,
+            An :class:`~sign_pad.models.ApiInfo` describing the API name,
             version, resource endpoints, and documentation URL.
 
         Raises:
-            signsecure.errors.AuthenticationError: If the API key is invalid.
-            signsecure.errors.PermissionError: If the key lacks access.
-            signsecure.errors.ServerError: On a 5xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.AuthenticationError: If the API key is invalid.
+            sign_pad.errors.PermissionError: If the key lacks access.
+            sign_pad.errors.ServerError: On a 5xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json("GET", "/")
         return ApiInfo.from_dict(cast(Mapping[str, object], data or {}))

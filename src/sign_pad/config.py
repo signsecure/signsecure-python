@@ -46,7 +46,7 @@ class ConfigurationError(ValueError):
 
 @dataclass
 class ClientConfig:
-    """Resolved, validated configuration for a :class:`~signsecure.SignSecureClient`.
+    """Resolved, validated configuration for a :class:`~sign_pad.SignSecureClient`.
 
     Attributes:
         api_key: The resolved API key (``signsecure_...``).

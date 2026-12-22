@@ -51,12 +51,12 @@ class TemplatesResource(Resource):
             The created template, including its upload target.
 
         Raises:
-            signsecure.errors.ValidationError: If the request is invalid (400/422).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.RateLimitError: If the usage limit is exceeded.
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.ValidationError: If the request is invalid (400/422).
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.RateLimitError: If the usage limit is exceeded.
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json("POST", "/templates", body=body.to_dict())
         return CreateTemplateResponse.from_dict(cast(Mapping[str, object], data or {}))
@@ -82,17 +82,17 @@ class TemplatesResource(Resource):
             sort_order: Sort direction: ``asc`` or ``desc``.
 
         Returns:
-            A :class:`~signsecure.pagination.Page` of
-            :class:`~signsecure.models.TemplateSummary`. Call
-            :meth:`~signsecure.pagination.Page.auto_paging_iter` to walk every page.
+            A :class:`~sign_pad.pagination.Page` of
+            :class:`~sign_pad.models.TemplateSummary`. Call
+            :meth:`~sign_pad.pagination.Page.auto_paging_iter` to walk every page.
 
         Raises:
-            signsecure.errors.ValidationError: If a query param is invalid (400).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.RateLimitError: If the usage limit is exceeded.
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.ValidationError: If a query param is invalid (400).
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.RateLimitError: If the usage limit is exceeded.
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json(
             "GET",
@@ -126,14 +126,14 @@ class TemplatesResource(Resource):
             template_id: The template id.
 
         Returns:
-            The :class:`~signsecure.models.Template`.
+            The :class:`~sign_pad.models.Template`.
 
         Raises:
-            signsecure.errors.NotFoundError: If the template does not exist (404).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.NotFoundError: If the template does not exist (404).
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json("GET", f"/templates/{encode_path_segment(template_id)}")
         return Template.from_dict(cast(Mapping[str, object], data or {}))
@@ -148,15 +148,15 @@ class TemplatesResource(Resource):
             body: The fields to change (all optional).
 
         Returns:
-            An :class:`~signsecure.models.UpdateTemplateResponse`.
+            An :class:`~sign_pad.models.UpdateTemplateResponse`.
 
         Raises:
-            signsecure.errors.ValidationError: If the body is invalid (400/422).
-            signsecure.errors.NotFoundError: If the template does not exist (404).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.ValidationError: If the body is invalid (400/422).
+            sign_pad.errors.NotFoundError: If the template does not exist (404).
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json(
             "PATCH", f"/templates/{encode_path_segment(template_id)}", body=body.to_dict()
@@ -173,11 +173,11 @@ class TemplatesResource(Resource):
             ``None`` — the API responds ``204 No Content``.
 
         Raises:
-            signsecure.errors.NotFoundError: If the template does not exist (404).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.NotFoundError: If the template does not exist (404).
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         self._transport.request_json("DELETE", f"/templates/{encode_path_segment(template_id)}")
 
@@ -192,17 +192,17 @@ class TemplatesResource(Resource):
                 placeholders to concrete recipients.
 
         Returns:
-            A :class:`~signsecure.models.CreateEnvelopeFromTemplateResponse` with
+            A :class:`~sign_pad.models.CreateEnvelopeFromTemplateResponse` with
             the new ``envelopeId``.
 
         Raises:
-            signsecure.errors.ValidationError: If the mapping or title is invalid (400).
-            signsecure.errors.NotFoundError: If the template does not exist (404).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.RateLimitError: If the usage limit is exceeded.
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.ValidationError: If the mapping or title is invalid (400).
+            sign_pad.errors.NotFoundError: If the template does not exist (404).
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.RateLimitError: If the usage limit is exceeded.
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json(
             "POST", f"/templates/{encode_path_segment(template_id)}/documents", body=body.to_dict()
@@ -223,15 +223,15 @@ class TemplatesResource(Resource):
             body: An optional new name for the copy; defaults server-side.
 
         Returns:
-            A :class:`~signsecure.models.DuplicateTemplateResponse` for the new copy.
+            A :class:`~sign_pad.models.DuplicateTemplateResponse` for the new copy.
 
         Raises:
-            signsecure.errors.NotFoundError: If the template does not exist (404).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.RateLimitError: If the usage limit is exceeded.
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.NotFoundError: If the template does not exist (404).
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.RateLimitError: If the usage limit is exceeded.
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         payload = body.to_dict() if body is not None else {}
         data = self._transport.request_json(
@@ -264,11 +264,11 @@ class TemplatesResource(Resource):
             The created template (same object :meth:`create` returned).
 
         Raises:
-            signsecure.errors.ValidationError: If the create request is invalid.
-            signsecure.errors.NetworkError: If the S3 upload fails. The template
+            sign_pad.errors.ValidationError: If the create request is invalid.
+            sign_pad.errors.NetworkError: If the S3 upload fails. The template
                 still exists server-side; retry the upload with a fresh URL.
-            signsecure.errors.TimeoutError: If a request times out.
-            signsecure.errors.ApiError: On any other non-2xx create response.
+            sign_pad.errors.TimeoutError: If a request times out.
+            sign_pad.errors.ApiError: On any other non-2xx create response.
             OSError: If ``file`` is a path that cannot be read.
         """
         file_bytes = self._read_file_bytes(file)

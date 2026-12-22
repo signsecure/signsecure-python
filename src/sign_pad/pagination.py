@@ -1,7 +1,7 @@
 """Pagination primitives shared by every list endpoint.
 
 List endpoints return a :class:`Page` — the ``items`` for the requested page
-plus the :class:`~signsecure.models.PageInfo` metadata. When you want to walk
+plus the :class:`~sign_pad.models.PageInfo` metadata. When you want to walk
 every page transparently, use :meth:`Page.auto_paging_iter`, which re-issues the
 same request (same filters and ``limit``) advancing ``page`` while
 ``pageInfo.hasNext`` is true.

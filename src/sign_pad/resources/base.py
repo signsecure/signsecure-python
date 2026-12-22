@@ -1,7 +1,7 @@
 """Shared base class for resource clients.
 
 A :class:`Resource` holds a reference to the shared
-:class:`~signsecure.transport.Transport` and a small helper for reading raw PDF
+:class:`~sign_pad.transport.Transport` and a small helper for reading raw PDF
 bytes from the various file inputs that ``create_and_upload`` accepts.
 """
 

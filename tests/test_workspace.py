@@ -2,11 +2,11 @@ import unittest
 from unittest.mock import patch
 from urllib.error import URLError
 
-from signsecure import SignSecureClient
-from signsecure.config import ConfigurationError
-from signsecure.errors import NetworkError, RateLimitError, ServerError
-from signsecure.errors import TimeoutError as RequestTimeoutError
-from signsecure.models import CreateEnvelopeFromTemplateRequest
+from sign_pad import SignSecureClient
+from sign_pad.config import ConfigurationError
+from sign_pad.errors import NetworkError, RateLimitError, ServerError
+from sign_pad.errors import TimeoutError as RequestTimeoutError
+from sign_pad.models import CreateEnvelopeFromTemplateRequest
 
 WORKSPACE = "X-SignSecure-Workspace-Id"
 BASE = "https://api.example.test/api/v1"
@@ -24,7 +24,7 @@ class WorkspaceTest(unittest.TestCase):
         quota = (403, b'{"message":"API key usage limit exceeded"}', {})
         responses = [unavailable, (200, b"{}", {}), unavailable, quota]
         with patch.object(client.transport, "_send_once", side_effect=responses) as send:
-            with patch("signsecure.transport.time.sleep"):
+            with patch("sign_pad.transport.time.sleep"):
                 client.health.check()
                 with self.assertRaises(ServerError):
                     client.templates.create_envelope(
@@ -68,7 +68,7 @@ class WorkspaceTest(unittest.TestCase):
         ):
             with self.subTest(cause=cause), patch.object(
                 client.transport._opener, "open", side_effect=cause
-            ) as send, patch("signsecure.transport.time.sleep") as sleep:
+            ) as send, patch("sign_pad.transport.time.sleep") as sleep:
                 with self.assertRaises(expected):
                     client.health.check()
                 self.assertEqual(send.call_count, 2)
@@ -85,7 +85,7 @@ class WorkspaceTest(unittest.TestCase):
         for header in ("Retry-After", "retry-after"):
             with self.subTest(header=header), patch.object(
                 client.transport._opener, "open"
-            ) as send, patch("signsecure.transport.time.sleep") as sleep:
+            ) as send, patch("sign_pad.transport.time.sleep") as sleep:
                 response = send.return_value.__enter__.return_value
                 response.headers = {header: "10"}
                 response.getcode.side_effect = [429, 200]

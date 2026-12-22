@@ -3,14 +3,16 @@ requires = ["hatchling>=1.18"]
 build-backend = "hatchling.build"
 
 [project]
-name = "signsecure"
-version = "1.0.0"
-description = "Official Python SDK for the SignSecure e-signature REST API."
+name = "sign-pad"
+version = "1.1.0"
+description = "Official Python SDK for Sign-Pad by SignSecure. Send documents for e-signature and manage workflows."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [{ name = "SignSecure" }]
 keywords = [
+    "sign-pad",
+    "signpad",
     "signsecure",
     "e-signature",
     "esignature",
@@ -51,7 +53,7 @@ Changelog = "https://github.com/signsecure/signsecure-python/blob/main/CHANGELOG
 dev = ["mypy>=1.8", "pytest>=7.0"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/signsecure"]
+packages = ["src/sign_pad"]
 
 [tool.hatch.build.targets.sdist]
 include = [
@@ -72,4 +74,4 @@ strict = true
 warn_unused_ignores = true
 warn_redundant_casts = true
 disallow_any_generics = true
-files = ["src/signsecure"]
+files = ["src/sign_pad"]

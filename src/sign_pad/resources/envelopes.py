@@ -52,12 +52,12 @@ class EnvelopesResource(Resource):
             The created envelope, including its upload target.
 
         Raises:
-            signsecure.errors.ValidationError: If the request is invalid (400/422).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.RateLimitError: If the usage limit is exceeded.
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.ValidationError: If the request is invalid (400/422).
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.RateLimitError: If the usage limit is exceeded.
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json("POST", "/envelopes", body=body.to_dict())
         return CreateEnvelopeResponse.from_dict(cast(Mapping[str, object], data or {}))
@@ -79,18 +79,18 @@ class EnvelopesResource(Resource):
             search: Optional free-text search over envelope titles.
 
         Returns:
-            A :class:`~signsecure.pagination.Page` of
-            :class:`~signsecure.models.EnvelopeSummary`. Call
-            :meth:`~signsecure.pagination.Page.auto_paging_iter` to walk every
+            A :class:`~sign_pad.pagination.Page` of
+            :class:`~sign_pad.models.EnvelopeSummary`. Call
+            :meth:`~sign_pad.pagination.Page.auto_paging_iter` to walk every
             page transparently.
 
         Raises:
-            signsecure.errors.ValidationError: If a query param is invalid (400).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.RateLimitError: If the usage limit is exceeded.
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.ValidationError: If a query param is invalid (400).
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.RateLimitError: If the usage limit is exceeded.
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json(
             "GET",
@@ -117,15 +117,15 @@ class EnvelopesResource(Resource):
             envelope_id: The envelope id.
 
         Returns:
-            The :class:`~signsecure.models.Envelope`.
+            The :class:`~sign_pad.models.Envelope`.
 
         Raises:
-            signsecure.errors.NotFoundError: If the envelope does not exist (404).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.PermissionError: If access is denied (403).
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.NotFoundError: If the envelope does not exist (404).
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.PermissionError: If access is denied (403).
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json("GET", f"/envelopes/{encode_path_segment(envelope_id)}")
         return Envelope.from_dict(cast(Mapping[str, object], data or {}))
@@ -143,12 +143,12 @@ class EnvelopesResource(Resource):
             The updated ``id``, ``title``, and ``updatedAt``.
 
         Raises:
-            signsecure.errors.ValidationError: If the body is invalid (400/422).
-            signsecure.errors.NotFoundError: If the envelope does not exist (404).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.ValidationError: If the body is invalid (400/422).
+            sign_pad.errors.NotFoundError: If the envelope does not exist (404).
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json(
             "PATCH", f"/envelopes/{encode_path_segment(envelope_id)}", body=body.to_dict()
@@ -165,13 +165,13 @@ class EnvelopesResource(Resource):
             ``None`` — the API responds ``204 No Content``.
 
         Raises:
-            signsecure.errors.NotFoundError: If the envelope does not exist (404).
-            signsecure.errors.ValidationError: If it cannot be deleted in its
+            sign_pad.errors.NotFoundError: If the envelope does not exist (404).
+            sign_pad.errors.ValidationError: If it cannot be deleted in its
                 current status (400 ``INVALID_STATUS``).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         self._transport.request_json("DELETE", f"/envelopes/{encode_path_segment(envelope_id)}")
 
@@ -189,11 +189,11 @@ class EnvelopesResource(Resource):
             ``maxFileSize``.
 
         Raises:
-            signsecure.errors.NotFoundError: If the envelope does not exist (404).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.NotFoundError: If the envelope does not exist (404).
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json(
             "POST", f"/envelopes/{encode_path_segment(envelope_id)}/uploads", body={}
@@ -209,15 +209,15 @@ class EnvelopesResource(Resource):
             envelope_id: The envelope id.
 
         Returns:
-            A :class:`~signsecure.models.DownloadUrl` with ``url``, ``expiresIn``,
+            A :class:`~sign_pad.models.DownloadUrl` with ``url``, ``expiresIn``,
             and ``fileName``.
 
         Raises:
-            signsecure.errors.NotFoundError: If the envelope or file is missing (404).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.NotFoundError: If the envelope or file is missing (404).
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json("GET", f"/envelopes/{encode_path_segment(envelope_id)}/file")
         return DownloadUrl.from_dict(cast(Mapping[str, object], data or {}))
@@ -229,18 +229,18 @@ class EnvelopesResource(Resource):
             envelope_id: The envelope id.
 
         Returns:
-            A :class:`~signsecure.models.SendEnvelopeResponse` with the new status
+            A :class:`~sign_pad.models.SendEnvelopeResponse` with the new status
             and per-recipient action URLs.
 
         Raises:
-            signsecure.errors.ValidationError: If the envelope cannot be sent —
+            sign_pad.errors.ValidationError: If the envelope cannot be sent —
                 e.g. no recipients, or an invalid signature placement (400).
-            signsecure.errors.NotFoundError: If the envelope does not exist (404).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.RateLimitError: If the usage limit is exceeded.
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.NotFoundError: If the envelope does not exist (404).
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.RateLimitError: If the usage limit is exceeded.
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json(
             "POST", f"/envelopes/{encode_path_segment(envelope_id)}/send", body={}
@@ -254,15 +254,15 @@ class EnvelopesResource(Resource):
             envelope_id: The envelope id.
 
         Returns:
-            A :class:`~signsecure.models.SigningProgress` with completion counts
+            A :class:`~sign_pad.models.SigningProgress` with completion counts
             and per-recipient status.
 
         Raises:
-            signsecure.errors.NotFoundError: If the envelope does not exist (404).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.NotFoundError: If the envelope does not exist (404).
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json("GET", f"/envelopes/{encode_path_segment(envelope_id)}/status")
         return SigningProgress.from_dict(cast(Mapping[str, object], data or {}))
@@ -274,17 +274,17 @@ class EnvelopesResource(Resource):
             envelope_id: The envelope id.
 
         Returns:
-            A :class:`~signsecure.models.CancelSigningResponse`; the resulting
+            A :class:`~sign_pad.models.CancelSigningResponse`; the resulting
             status is typically ``rejected``.
 
         Raises:
-            signsecure.errors.ValidationError: If it cannot be cancelled in its
+            sign_pad.errors.ValidationError: If it cannot be cancelled in its
                 current status (400 ``INVALID_STATUS``).
-            signsecure.errors.NotFoundError: If the envelope does not exist (404).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.NotFoundError: If the envelope does not exist (404).
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json(
             "POST", f"/envelopes/{encode_path_segment(envelope_id)}/cancel", body={}
@@ -315,12 +315,12 @@ class EnvelopesResource(Resource):
             The created envelope (same object :meth:`create` returned).
 
         Raises:
-            signsecure.errors.ValidationError: If the create request is invalid.
-            signsecure.errors.NetworkError: If the S3 upload fails. The draft
+            sign_pad.errors.ValidationError: If the create request is invalid.
+            sign_pad.errors.NetworkError: If the S3 upload fails. The draft
                 envelope still exists server-side — retry the upload with a fresh
                 URL from :meth:`generate_upload_url`.
-            signsecure.errors.TimeoutError: If a request times out.
-            signsecure.errors.ApiError: On any other non-2xx create response.
+            sign_pad.errors.TimeoutError: If a request times out.
+            sign_pad.errors.ApiError: On any other non-2xx create response.
             OSError: If ``file`` is a path that cannot be read.
         """
         file_bytes = self._read_file_bytes(file)

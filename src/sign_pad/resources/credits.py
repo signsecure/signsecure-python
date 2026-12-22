@@ -22,7 +22,7 @@ class CreditsResource(Resource):
     def get_balance(self) -> CreditBalance:
         """Get the current credit balance (``GET /credits/balance``).
 
-        The returned :class:`~signsecure.models.CreditBalance` is discriminated by
+        The returned :class:`~sign_pad.models.CreditBalance` is discriminated by
         its ``context`` (``personal`` vs ``organization``); inspect ``is_personal``
         / ``is_organization`` and the populated fields.
 
@@ -30,11 +30,11 @@ class CreditsResource(Resource):
             The credit balance.
 
         Raises:
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.PermissionError: If access is denied (403).
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.PermissionError: If access is denied (403).
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json("GET", "/credits/balance")
         return CreditBalance.from_dict(cast(Mapping[str, object], data or {}))
@@ -54,16 +54,16 @@ class CreditsResource(Resource):
             type: Optional filter: ``consume``, ``add``, or ``refund``.
 
         Returns:
-            A :class:`~signsecure.pagination.Page` of
-            :class:`~signsecure.models.CreditTransaction`. Call
-            :meth:`~signsecure.pagination.Page.auto_paging_iter` to walk every page.
+            A :class:`~sign_pad.pagination.Page` of
+            :class:`~sign_pad.models.CreditTransaction`. Call
+            :meth:`~sign_pad.pagination.Page.auto_paging_iter` to walk every page.
 
         Raises:
-            signsecure.errors.ValidationError: If a query param is invalid (400).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.ValidationError: If a query param is invalid (400).
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json(
             "GET",
@@ -89,15 +89,15 @@ class CreditsResource(Resource):
             end_date: Period end, ``YYYY-MM-DD``.
 
         Returns:
-            A :class:`~signsecure.models.CreditUsage` with the total and a
+            A :class:`~sign_pad.models.CreditUsage` with the total and a
             per-category breakdown.
 
         Raises:
-            signsecure.errors.ValidationError: If the date range is invalid (400).
-            signsecure.errors.AuthenticationError: If the API key is invalid (401).
-            signsecure.errors.ApiError: On any other non-2xx response.
-            signsecure.errors.NetworkError: On a transport failure.
-            signsecure.errors.TimeoutError: If the request times out.
+            sign_pad.errors.ValidationError: If the date range is invalid (400).
+            sign_pad.errors.AuthenticationError: If the API key is invalid (401).
+            sign_pad.errors.ApiError: On any other non-2xx response.
+            sign_pad.errors.NetworkError: On a transport failure.
+            sign_pad.errors.TimeoutError: If the request times out.
         """
         data = self._transport.request_json(
             "GET",

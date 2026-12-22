@@ -22,8 +22,8 @@ from __future__ import annotations
 
 from typing import Any, Dict
 
-from signsecure import EnvelopeSummary
-from signsecure.pagination import Page
+from sign_pad import EnvelopeSummary
+from sign_pad.pagination import Page
 
 # Two canned pages, keyed by page number, as the API would return them.
 _RESPONSES: Dict[int, Dict[str, Any]] = {

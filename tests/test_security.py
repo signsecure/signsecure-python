@@ -2,9 +2,9 @@ import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 
-from signsecure.config import ClientConfig, ConfigurationError, DEFAULT_BASE_URL
-from signsecure.path_segments import encode_path_segment
-from signsecure.transport import Transport
+from sign_pad.config import ClientConfig, ConfigurationError, DEFAULT_BASE_URL
+from sign_pad.path_segments import encode_path_segment
+from sign_pad.transport import Transport
 
 
 class PathSegmentTests(unittest.TestCase):

@@ -111,7 +111,7 @@ class Transport:
             empty (e.g. ``204``) response.
 
         Raises:
-            signsecure.errors.SignSecureError: On any API or transport failure,
+            sign_pad.errors.SignSecureError: On any API or transport failure,
                 as the most specific subclass.
         """
         url = self._build_url(path, query)
@@ -170,9 +170,9 @@ class Transport:
             content_type: The file part's content type; PDFs only.
 
         Raises:
-            signsecure.errors.NetworkError: If S3 rejects the upload or the
+            sign_pad.errors.NetworkError: If S3 rejects the upload or the
                 connection fails.
-            signsecure.errors.TimeoutError: If the upload exceeds ``timeout``.
+            sign_pad.errors.TimeoutError: If the upload exceeds ``timeout``.
         """
         _validate_http_url(url)
         boundary = f"----signsecure{uuid.uuid4().hex}"
@@ -273,7 +273,7 @@ class Transport:
             A ``(status_code, body_bytes, response_headers)`` tuple on success.
 
         Raises:
-            signsecure.errors.SignSecureError: The last error after exhausting
+            sign_pad.errors.SignSecureError: The last error after exhausting
                 retries, or immediately for non-retryable errors.
         """
         attempt = 0

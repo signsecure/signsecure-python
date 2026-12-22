@@ -1,6 +1,6 @@
 import unittest
 
-from signsecure import (
+from sign_pad import (
     CreateEnvelopeFromTemplateRequest,
     CreateTemplateRequest,
     CreditBalance,

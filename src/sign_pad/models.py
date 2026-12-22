@@ -4,11 +4,11 @@ Each model is a frozen-friendly :func:`dataclasses.dataclass` with full type
 hints, Google-style docstrings, and a matched :meth:`from_dict` / :meth:`to_dict`
 pair. Member names are idiomatic ``snake_case``; the ``from_dict``/``to_dict``
 methods translate to and from the exact camelCase JSON keys the API uses, so the
-wire contract in ``apps/docs/openapi/signsecure.json`` is preserved precisely.
+wire contract in ``apps/docs/openapi/sign_pad.json`` is preserved precisely.
 
 Enum-typed fields accept either a real enum member or (for forward
 compatibility) a raw ``str`` when the server sends a value this SDK version does
-not yet know — see :func:`signsecure.enums.parse_enum`.
+not yet know — see :func:`sign_pad.enums.parse_enum`.
 """
 
 from __future__ import annotations

@@ -1,10 +1,10 @@
 """Resource clients for the SignSecure API.
 
 Each resource groups a set of related API operations and drives them through the
-shared :class:`~signsecure.transport.Transport`. Resource clients never touch
+shared :class:`~sign_pad.transport.Transport`. Resource clients never touch
 HTTP, retries, or error parsing directly — that all lives in the transport.
 
-The resources are attached to :class:`~signsecure.client.SignSecureClient`
+The resources are attached to :class:`~sign_pad.client.SignSecureClient`
 as the ``health``, ``envelopes``, ``recipients``, ``form_fields``, ``templates``,
 ``credits`` and ``workflows`` accessors.
 """

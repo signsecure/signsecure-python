@@ -1,7 +1,7 @@
-"""SignSecure — the official Python SDK for the SignSecure e-signature API.
+"""Official Python SDK for Sign-Pad by SignSecure.
 
 Quickstart:
-    >>> from signsecure import SignSecureClient
+    >>> from sign_pad import SignSecureClient
     >>> client = SignSecureClient(api_key="signsecure_...")
 
 The API key falls back to the ``SIGNSECURE_API_KEY`` environment variable. See

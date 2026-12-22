@@ -1,7 +1,7 @@
 """The top-level :class:`SignSecureClient`.
 
 The client
-resolves configuration, owns the shared :class:`~signsecure.transport.Transport`,
+resolves configuration, owns the shared :class:`~sign_pad.transport.Transport`,
 and exposes the ``version`` constant. It provides resource
 accessors (``health``, ``envelopes``, ``recipients``, ``form_fields``,
 ``templates``, ``credits``, ``workflows``), each of which drives requests through
@@ -34,16 +34,16 @@ class SignSecureClient:
     """A configured client for the SignSecure e-signature API.
 
     Example:
-        >>> from signsecure import SignSecureClient
+        >>> from sign_pad import SignSecureClient
         >>> client = SignSecureClient(api_key="signsecure_...")
         >>> client.version
-        '1.0.0'
+        '1.1.0'
 
     The API key falls back to the ``SIGNSECURE_API_KEY`` environment variable
     when not passed explicitly. All other options are code-configured.
 
     Attributes:
-        version: The SDK semantic version, ``"1.0.0"``.
+        version: The SDK semantic version, ``"1.1.0"``.
     """
 
     #: The SDK semantic version, exposed as an instance attribute for convenience.
@@ -81,7 +81,7 @@ class SignSecureClient:
                 omitted, one is built from the resolved configuration.
 
         Raises:
-            signsecure.config.ConfigurationError: If no API key can be resolved
+            sign_pad.config.ConfigurationError: If no API key can be resolved
                 or a numeric option is invalid.
         """
         self._config: ClientConfig = ClientConfig.resolve(
@@ -111,32 +111,32 @@ class SignSecureClient:
 
     @property
     def health(self) -> HealthResource:
-        """The :class:`~signsecure.resources.HealthResource` (health + API info)."""
+        """The :class:`~sign_pad.resources.HealthResource` (health + API info)."""
         return self._health
 
     @property
     def envelopes(self) -> EnvelopesResource:
-        """The :class:`~signsecure.resources.EnvelopesResource` (envelope lifecycle)."""
+        """The :class:`~sign_pad.resources.EnvelopesResource` (envelope lifecycle)."""
         return self._envelopes
 
     @property
     def recipients(self) -> RecipientsResource:
-        """The :class:`~signsecure.resources.RecipientsResource` (recipients)."""
+        """The :class:`~sign_pad.resources.RecipientsResource` (recipients)."""
         return self._recipients
 
     @property
     def form_fields(self) -> FormFieldsResource:
-        """The :class:`~signsecure.resources.FormFieldsResource` (form fields)."""
+        """The :class:`~sign_pad.resources.FormFieldsResource` (form fields)."""
         return self._form_fields
 
     @property
     def templates(self) -> TemplatesResource:
-        """The :class:`~signsecure.resources.TemplatesResource` (templates)."""
+        """The :class:`~sign_pad.resources.TemplatesResource` (templates)."""
         return self._templates
 
     @property
     def credits(self) -> CreditsResource:
-        """The :class:`~signsecure.resources.CreditsResource` (credits)."""
+        """The :class:`~sign_pad.resources.CreditsResource` (credits)."""
         return self._credits
 
     @property

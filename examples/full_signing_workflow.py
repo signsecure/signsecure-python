@@ -11,7 +11,7 @@ import os
 import sys
 import time
 
-from signsecure import (
+from sign_pad import (
     AddRecipientsRequest,
     CreateEnvelopeRequest,
     EnvelopeStatus,

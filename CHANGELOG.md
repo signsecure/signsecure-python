@@ -5,6 +5,13 @@ All notable changes to the SignSecure Python SDK are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-22
+
+### Added
+
+- Install the Sign-Pad Python SDK by SignSecure as `sign-pad`.
+- Import `SignSecureClient` from `sign_pad`. The new distribution uses its own module so both SDKs can be installed without overwriting each other.
+
 ## [1.0.0] - 2026-12-22
 
 Initial public release of the official SignSecure Python SDK.
@@ -56,4 +63,5 @@ Initial public release of the official SignSecure Python SDK.
   `file` part last) powering the `create_and_upload` helpers.
 - **`py.typed` marker** for PEP 561 inline type information.
 
+[1.1.0]: https://github.com/signsecure/signsecure-python/releases/tag/v1.1.0
 [1.0.0]: https://github.com/signsecure/signsecure-python/releases/tag/v1.0.0

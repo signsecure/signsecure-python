@@ -1,4 +1,4 @@
-# SignSecure Python SDK for SignPad
+# Sign-Pad Python SDK by SignSecure
 
 This server-side client targets [REST API v1](https://docs.signpad.signsecure.in/docs/api-reference).
 The default base URL is `https://api.signpad.signsecure.in/api/v1`.
@@ -7,11 +7,13 @@ Set `SIGNSECURE_API_KEY` in the server environment. Use a key issued for the sam
 
 ## Install
 
-In a Python 3.9+ virtual environment, install the SDK from [PyPI](https://pypi.org/project/signsecure/1.0.0/).
+In a Python 3.9+ virtual environment, install the SDK from [PyPI](https://pypi.org/project/sign-pad/1.1.0/).
 
 ```bash
-python -m pip install signsecure==1.0.0
+python -m pip install sign-pad==1.1.0
 ```
+
+Upgrading from `signsecure`? Import `SignSecureClient` from `sign_pad`. The new distribution uses its own module so both SDKs can be installed without overwriting each other.
 
 ### Install from source
 
@@ -28,7 +30,7 @@ python -m pip install ./signsecure-python
 ## Check your balance
 
 ```python
-from signsecure import SignSecureClient
+from sign_pad import SignSecureClient
 
 client = SignSecureClient()
 credits = client.credits.get_balance()
@@ -43,7 +45,7 @@ bound to a single scope. Check `context` for `personal`, `organization` or
 
 ## Send a document
 
-Follow the [full signing example](https://github.com/signsecure/signsecure-python/blob/v1.0.0/examples/full_signing_workflow.py) with a test PDF. Set `SIGNER_EMAIL` to an address you control before running it.
+Follow the [full signing example](https://github.com/signsecure/signsecure-python/blob/v1.1.0/examples/full_signing_workflow.py) with a test PDF. Set `SIGNER_EMAIL` to an address you control before running it.
 Sending can use credits and notify recipients. The upload helper creates a draft,
 then posts the signed form and PDF to storage. Send the draft only after the upload succeeds.
 
@@ -124,7 +126,7 @@ Every failure is a subclass of `SignSecureError`. HTTP errors are parsed from th
 specific exception by status.
 
 ```python
-from signsecure import (
+from sign_pad import (
     SignSecureError, ApiError,
     AuthenticationError, PermissionError, NotFoundError, ValidationError,
     ConflictError, RateLimitError, ServerError, NetworkError, TimeoutError,
@@ -200,17 +202,17 @@ before trying again. Keep the API error's `requestId` for support.
 ## Versioning
 
 - This SDK follows [Semantic Versioning](https://semver.org). The current
-  version is **1.0.0**, exposed as both `signsecure.VERSION` and
-  `signsecure.__version__`, and as `client.version`.
-- Every request advertises `User-Agent: signsecure-python/1.0.0`.
+  version is **1.1.0**, exposed as both `sign_pad.VERSION` and
+  `sign_pad.__version__`, and as `client.version`.
+- Every request advertises `User-Agent: signsecure-python/1.1.0`.
 - The SDK targets **API v1**. The base URL already includes the `/api/v1`
   prefix.
 - **Forward compatibility:** unknown enum values returned by newer API versions
   are preserved as raw strings rather than raising, so your integration keeps
   working when the server adds new statuses or types.
 - Breaking changes to the SDK's public surface will only ship in a new **major**
-  version. See [CHANGELOG.md](https://github.com/signsecure/signsecure-python/blob/v1.0.0/CHANGELOG.md).
+  version. See [CHANGELOG.md](https://github.com/signsecure/signsecure-python/blob/v1.1.0/CHANGELOG.md).
 
 ## License
 
-[MIT](https://github.com/signsecure/signsecure-python/blob/v1.0.0/LICENSE) © SignSecure
+[MIT](https://github.com/signsecure/signsecure-python/blob/v1.1.0/LICENSE) © SignSecure
