@@ -9,7 +9,13 @@ from __future__ import annotations
 
 import sys
 
-from sign_pad import CreateEnvelopeRequest, RecipientInput, SignSecureClient
+from sign_pad import (
+    CreateEnvelopeRequest,
+    Position,
+    RecipientInput,
+    SignaturePlacement,
+    SignSecureClient,
+)
 
 
 def main(pdf_path: str) -> None:
@@ -21,7 +27,14 @@ def main(pdf_path: str) -> None:
         file_name="contract.pdf",
         title="Q3 Services Agreement",
         recipients=[
-            RecipientInput(name="Alex Rivera", email="alex@example.com"),
+            RecipientInput(
+                name="Alex Rivera",
+                email="alex@example.com",
+                # Where the signature goes, in PDF points from the top left.
+                signature_placement=SignaturePlacement.coordinates(
+                    [Position(page_number=1, x=48, y=600, width=200, height=56)]
+                ),
+            ),
         ],
     )
 

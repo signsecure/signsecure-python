@@ -11,6 +11,8 @@ retries, or error parsing directly.
 
 from __future__ import annotations
 
+import copy
+import dataclasses
 from types import TracebackType
 from typing import Dict, Optional, Type
 
@@ -37,13 +39,13 @@ class SignSecureClient:
         >>> from sign_pad import SignSecureClient
         >>> client = SignSecureClient(api_key="signsecure_...")
         >>> client.version
-        '1.1.0'
+        '1.2.0'
 
     The API key falls back to the ``SIGNSECURE_API_KEY`` environment variable
     when not passed explicitly. All other options are code-configured.
 
     Attributes:
-        version: The SDK semantic version, ``"1.1.0"``.
+        version: The SDK semantic version, ``"1.2.0"``.
     """
 
     #: The SDK semantic version, exposed as an instance attribute for convenience.
@@ -93,9 +95,11 @@ class SignSecureClient:
             user_agent=user_agent,
             default_headers=default_headers,
         )
-        self._transport: Transport = transport or Transport(self._config)
+        self._connect(transport or Transport(self._config))
 
-        # Resource accessors — each drives requests through the shared transport.
+    def _connect(self, transport: Transport) -> None:
+        """Point the client and its resource accessors at ``transport``."""
+        self._transport: Transport = transport
         self._health: HealthResource = HealthResource(self._transport)
         self._envelopes: EnvelopesResource = EnvelopesResource(self._transport)
         self._recipients: RecipientsResource = RecipientsResource(self._transport)
@@ -103,6 +107,28 @@ class SignSecureClient:
         self._templates: TemplatesResource = TemplatesResource(self._transport)
         self._credits: CreditsResource = CreditsResource(self._transport)
         self._workflows: WorkflowsResource = WorkflowsResource(self._transport)
+
+    def with_idempotency_key(self, key: str) -> "SignSecureClient":
+        """Return a client that sends ``Idempotency-Key`` with every POST.
+
+        The same call can then be repeated safely for 24 hours: a repeated
+        request gets the first answer and does nothing new. Use one key for one
+        action, such as sending one document, and keep it until that action has
+        succeeded.
+
+        Example:
+            >>> client.with_idempotency_key("order-1042-send").envelopes.send(id)
+
+        Args:
+            key: 1 to 255 letters, digits or symbols, without spaces.
+
+        Raises:
+            sign_pad.config.ConfigurationError: If the key is invalid.
+        """
+        client = copy.copy(self)
+        client._config = dataclasses.replace(self._config, idempotency_key=key)
+        client._connect(self._transport.with_config(client._config))
+        return client
 
     @property
     def config(self) -> ClientConfig:

@@ -14,7 +14,7 @@ not yet know — see :func:`sign_pad.enums.parse_enum`.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Dict, Iterator, List, Mapping, Optional, Union, cast
+from typing import Any, Dict, Iterator, List, Mapping, Optional, Sequence, Union, cast
 
 from . import enums
 from ._serde import (
@@ -102,6 +102,20 @@ _FontStyleValue = Union[enums.FontStyle, str]
 _RadioLayoutValue = Union[enums.RadioLayout, str]
 _RadioDirectionValue = Union[enums.RadioDirection, str]
 _TextPositionValue = Union[enums.TextPlacementPosition, str]
+
+
+def _signature_methods(data: Mapping[str, Any]) -> Optional[List[_SignatureMethodValue]]:
+    """Read the list of methods a recipient can choose from, or ``None``."""
+    values = data.get("signatureMethods")
+    if not isinstance(values, list):
+        return None
+    return [enums.parse_enum(enums.SignatureMethod, value) or "" for value in values]
+
+
+def _signature_method_values(
+    methods: Optional[Sequence[_SignatureMethodValue]],
+) -> Optional[List[Any]]:
+    return None if methods is None else [enum_value(method) for method in methods]
 
 
 @dataclass
@@ -398,6 +412,8 @@ class RecipientInput:
         verification_method: Identity verification method for this recipient.
         signature_placement: Where this recipient signs.
         id: Optional placeholder id used only in template context.
+        signature_methods: The methods the signer can choose from, each listed
+            once. Use it with ``signature_method="all"``.
     """
 
     name: str
@@ -409,6 +425,7 @@ class RecipientInput:
     verification_method: Optional[_VerificationMethodValue] = None
     signature_placement: Optional[SignaturePlacement] = None
     id: Optional[str] = None
+    signature_methods: Optional[Sequence[_SignatureMethodValue]] = None
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> "RecipientInput":
@@ -432,6 +449,7 @@ class RecipientInput:
                 else None
             ),
             id=get_str(data, "id"),
+            signature_methods=_signature_methods(data),
         )
 
     def to_dict(self) -> Dict[str, Any]:
@@ -444,6 +462,7 @@ class RecipientInput:
                 "order": self.order,
                 "role": enum_value(self.role),
                 "signatureMethod": enum_value(self.signature_method),
+                "signatureMethods": _signature_method_values(self.signature_methods),
                 "verificationMethod": enum_value(self.verification_method),
                 "signaturePlacement": (
                     self.signature_placement.to_dict()
@@ -756,6 +775,8 @@ class Recipient:
         order: Signing order.
         status: Per-recipient signing status.
         signature_method: The recipient's signing method.
+        signature_methods: The methods the recipient can choose from, or
+            ``None`` when not limited.
     """
 
     id: str
@@ -766,6 +787,7 @@ class Recipient:
     order: int
     status: _RecipientStatusValue
     signature_method: _SignatureMethodValue
+    signature_methods: Optional[List[_SignatureMethodValue]] = None
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> "Recipient":
@@ -782,11 +804,12 @@ class Recipient:
                 enums.SignatureMethod, data.get("signatureMethod")
             )
             or "",
+            signature_methods=_signature_methods(data),
         )
 
     def to_dict(self) -> Dict[str, Any]:
         """Serialize to the exact camelCase JSON shape."""
-        return {
+        data = {
             "id": self.id,
             "name": self.name,
             "email": self.email,
@@ -796,6 +819,9 @@ class Recipient:
             "status": enum_value(self.status),
             "signatureMethod": enum_value(self.signature_method),
         }
+        if self.signature_methods is not None:
+            data["signatureMethods"] = _signature_method_values(self.signature_methods)
+        return data
 
 
 @dataclass

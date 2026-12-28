@@ -20,6 +20,7 @@ Only the standard library is used — no third-party dependencies.
 
 from __future__ import annotations
 
+import copy
 import email.utils
 import io
 import json
@@ -82,6 +83,12 @@ class Transport:
         else:
             self._opener = opener
 
+    def with_config(self, config: ClientConfig) -> "Transport":
+        """Return a transport with another configuration and the same opener."""
+        transport = copy.copy(self)
+        transport._config = config
+        return transport
+
     # ----------------------------------------------------------------- #
     # Public API
     # ----------------------------------------------------------------- #
@@ -120,6 +127,10 @@ class Transport:
         if body is not None:
             data = json.dumps(body).encode("utf-8")
             headers["Content-Type"] = _JSON_CONTENT_TYPE
+        # The API keeps the answer to a POST only. Other methods are not affected.
+        if method.upper() == "POST" and self._config.idempotency_key is not None:
+            headers = {k: v for k, v in headers.items() if k.lower() != "idempotency-key"}
+            headers["Idempotency-Key"] = self._config.idempotency_key
 
         _status, raw, _resp_headers = self._send_with_retries(
             method=method.upper(),

@@ -7,10 +7,10 @@ Set `SIGNSECURE_API_KEY` in the server environment. Use a key issued for the sam
 
 ## Install
 
-In a Python 3.9+ virtual environment, install the SDK from [PyPI](https://pypi.org/project/sign-pad/1.1.0/).
+In a Python 3.9+ virtual environment, install the SDK from [PyPI](https://pypi.org/project/sign-pad/1.2.0/).
 
 ```bash
-python -m pip install sign-pad==1.1.0
+python -m pip install sign-pad==1.2.0
 ```
 
 Upgrading from `signsecure`? Import `SignSecureClient` from `sign_pad`. The new distribution uses its own module so both SDKs can be installed without overwriting each other.
@@ -45,7 +45,7 @@ bound to a single scope. Check `context` for `personal`, `organization` or
 
 ## Send a document
 
-Follow the [full signing example](https://github.com/signsecure/signsecure-python/blob/v1.1.0/examples/full_signing_workflow.py) with a test PDF. Set `SIGNER_EMAIL` to an address you control before running it.
+Follow the [full signing example](https://github.com/signsecure/signsecure-python/blob/v1.2.0/examples/full_signing_workflow.py) with a test PDF. Set `SIGNER_EMAIL` to an address you control before running it.
 Sending can use credits and notify recipients. The upload helper creates a draft,
 then posts the signed form and PDF to storage. Send the draft only after the upload succeeds.
 
@@ -196,23 +196,36 @@ for env in client.envelopes.list().auto_paging_iter():
 Each attempt has a 30-second timeout by default. The client retries GET requests
 up to twice on transient failures such as HTTP 429, 5xx, timeouts or connection
 errors. A 403 usage limit stops immediately. Writes and PDF uploads are
-attempted once. If a send or launch times out, check for an existing document
-before trying again. Keep the API error's `requestId` for support.
+attempted once. Keep the API error's `requestId` for support.
+
+### Repeat a request safely
+
+A send that times out may still have worked. Give the action a key, and make the
+same call with the same key to repeat it:
+
+```python
+client.with_idempotency_key("order-1042-send").envelopes.send(envelope_id)
+```
+
+For 24 hours a repeated `POST` returns the first answer and does nothing new.
+Use one key for one action. Without a key, check for an existing document before
+you try again. See [the error codes](https://docs.signpad.signsecure.in/docs/api-reference#repeat-requests-safely)
+for a key that is still in use or was used for another request.
 
 ## Versioning
 
 - This SDK follows [Semantic Versioning](https://semver.org). The current
-  version is **1.1.0**, exposed as both `sign_pad.VERSION` and
+  version is **1.2.0**, exposed as both `sign_pad.VERSION` and
   `sign_pad.__version__`, and as `client.version`.
-- Every request advertises `User-Agent: signsecure-python/1.1.0`.
+- Every request advertises `User-Agent: signsecure-python/1.2.0`.
 - The SDK targets **API v1**. The base URL already includes the `/api/v1`
   prefix.
 - **Forward compatibility:** unknown enum values returned by newer API versions
   are preserved as raw strings rather than raising, so your integration keeps
   working when the server adds new statuses or types.
 - Breaking changes to the SDK's public surface will only ship in a new **major**
-  version. See [CHANGELOG.md](https://github.com/signsecure/signsecure-python/blob/v1.1.0/CHANGELOG.md).
+  version. See [CHANGELOG.md](https://github.com/signsecure/signsecure-python/blob/v1.2.0/CHANGELOG.md).
 
 ## License
 
-[MIT](https://github.com/signsecure/signsecure-python/blob/v1.1.0/LICENSE) © SignSecure
+[MIT](https://github.com/signsecure/signsecure-python/blob/v1.2.0/LICENSE) © SignSecure

@@ -57,6 +57,8 @@ class ClientConfig:
         user_agent: The ``User-Agent`` header value.
         default_headers: Extra headers merged into every request. These cannot
             override ``Authorization``.
+        idempotency_key: Sent with every POST. Set by
+            :meth:`~sign_pad.SignSecureClient.with_idempotency_key`.
     """
 
     api_key: str
@@ -66,8 +68,16 @@ class ClientConfig:
     user_agent: str = USER_AGENT
     default_headers: Dict[str, str] = field(default_factory=dict)
     workspace_id: Optional[str] = None
+    idempotency_key: Optional[str] = None
 
     def __post_init__(self) -> None:
+        if self.idempotency_key is not None and (
+            not isinstance(self.idempotency_key, str)
+            or not re.fullmatch(r"[\x21-\x7e]{1,255}", self.idempotency_key)
+        ):
+            raise ConfigurationError(
+                "An idempotency key must be 1 to 255 letters, digits or symbols, without spaces."
+            )
         if self.workspace_id is None:
             self.workspace_id = next(
                 (v for k, v in self.default_headers.items() if k.lower() == "x-signsecure-workspace-id"),

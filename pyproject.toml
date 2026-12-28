@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sign-pad"
-version = "1.1.0"
+version = "1.2.0"
 description = "Official Python SDK for Sign-Pad by SignSecure. Send documents for e-signature and manage workflows."
 readme = "README.md"
 requires-python = ">=3.9"
