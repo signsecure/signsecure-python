@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: Check the release or request approval to publish v1.1.0
+        description: Check the release or request approval to publish v1.2.0
         required: true
         type: choice
         default: verify
@@ -26,7 +26,7 @@ jobs:
         with:
           persist-credentials: false
           # Manual release runs always test the source of the reviewed package.
-          ref: ${{ github.event_name == 'workflow_dispatch' && 'bd66ee710397baac1858f2ef51a44e14f7ae067b' || github.sha }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && 'b450a977394eb4816a66176d6b6ee7d7a687aff5' || github.sha }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
@@ -47,21 +47,21 @@ jobs:
     steps:
       # Keep the release checks in this workflow, separate from writable release assets.
       - &release-files
-        name: Verify the v1.1.0 tag and release files
+        name: Verify the v1.2.0 tag and release files
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          commit=$(gh api "repos/$GITHUB_REPOSITORY/commits/v1.1.0" --jq .sha)
-          test "$commit" = 'bd66ee710397baac1858f2ef51a44e14f7ae067b'
-          gh release download v1.1.0 -R "$GITHUB_REPOSITORY" --dir dist \
-            --pattern sign_pad-1.1.0-py3-none-any.whl \
-            --pattern sign_pad-1.1.0.tar.gz
+          commit=$(gh api "repos/$GITHUB_REPOSITORY/commits/v1.2.0" --jq .sha)
+          test "$commit" = 'b450a977394eb4816a66176d6b6ee7d7a687aff5'
+          gh release download v1.2.0 -R "$GITHUB_REPOSITORY" --dir dist \
+            --pattern sign_pad-1.2.0-py3-none-any.whl \
+            --pattern sign_pad-1.2.0.tar.gz
           cd dist
           sha256sum --check --strict <<'SUMS'
-          23c7ea3f338aa3118a270c40ea711f328f4c772c8e6945972db65d2c8e281273  sign_pad-1.1.0-py3-none-any.whl
-          456bf2918696278c2e5ab39185cfe194918d3fddf61df7a418e655153425db5c  sign_pad-1.1.0.tar.gz
+          ee5cdf8248086784021e4aaf93664a452e82be10e2f8557d7383c2e293b2c934  sign_pad-1.2.0-py3-none-any.whl
+          dde92ca156887a00ca9d290d00b8c79037598856aabd3d78465d83d197bd0501  sign_pad-1.2.0.tar.gz
           SUMS
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -71,7 +71,7 @@ jobs:
           python -m pip install twine
           python -m twine check --strict dist/*
           python -m pip install --no-index --no-deps dist/*.whl
-          python -c 'from sign_pad import SignSecureClient, VERSION; assert VERSION == "1.1.0"'
+          python -c 'from sign_pad import SignSecureClient, VERSION; assert VERSION == "1.2.0"'
 
   publish:
     needs: [test, verify]
